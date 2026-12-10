@@ -1,45 +1,20 @@
 ---
 id: fun-memory-cards
-title: Fun Memory Cards
-stack: python3
+title: A memory match game for a shuffled deck of emoji-free symbols
+stack: static
+priority: 3
 status: draft
-description: "A memory match game for a shuffled deck of emoji-free symbols"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m fun_memory_cards.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - opening index.html starts a new game with a shuffled 4-set of pairs on a 4x4 grid
+  - flipping two matching cards keeps them face-up and increments the pair count; non-matching cards flip back
+  - move counter increments once per pair attempt and the win screen shows moves and pairs
+  - `node --test` covers shuffle determinism with a seeded RNG, match logic and win detection in the game module
 ---
 
-# Fun Memory Cards
+## What it is
 
-## Problem
+A browser memory-match game: a 4x4 grid of cards hiding symbols, click to flip, match pairs stay face-up, mismatches flip back after a short delay. Track moves and pairs found; a win state appears when all pairs are matched.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m fun_memory_cards.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `node --test` passes and opening `index.html` from file:// works with no build step; keep logic in a separate JS module from the DOM glue so tests never need a browser.
